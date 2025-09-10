@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة تحكم الأدمن</title>
+  <style>
+    body { font-family: sans-serif; background:#f9f9f9; padding:20px; }
+    h1 { text-align:center; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top:20px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>📂 صور المستندات (لوحة الأدمن)</h1>
+  <div class="gallery" id="gallery"></div>
+
+  <script>
+    async function loadImages() {
+      try {
+        const res = await fetch("list.php"); 
+        const files = await res.json();
+        const gallery = document.getElementById("gallery");
+        gallery.innerHTML = "";
+        files.forEach(file => {
+          const img = document.createElement("img");
+          img.src = "uploads/" + file;
+          gallery.appendChild(img);
+        });
+      } catch (err) {
+        console.error("خطأ في تحميل الصور:", err);
+      }
+    }
+    loadImages();
+  </script>
+</body>
+</html>
